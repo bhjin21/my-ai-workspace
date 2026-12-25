@@ -5,7 +5,8 @@
         "hooks": [
           {
             "type": "command",
-            "command": "echo \"$(date '+%Y-%m-%d %H:%M:%S') 작업 완료!\" >> \"$CLAUDE_PROJECT_DIR/hook-log.txt\""
+            "shell": "powershell",
+            "command": "Add-Content -LiteralPath \"$env:CLAUDE_PROJECT_DIR\\hook-log.txt\" -Value \"$(Get-Date -Format 'yyyy-MM-dd HH:mm:ss') 작업 완료!\" -Encoding utf8"
           }
         ]
       }
